@@ -1,6 +1,8 @@
 services:
   postgres:
     image: postgres:16-alpine
+    ports:
+      - "5432:5432"
     container_name: cp_postgres
     restart: unless-stopped
     environment:
@@ -22,11 +24,22 @@ services:
 
   redis:
     image: redis:7-alpine
+    ports:
+      - "6379:6379"
     container_name: cp_redis
     restart: unless-stopped
-    command: ["redis-server", "--maxmemory", "64mb",
-              "--maxmemory-policy", "allkeys-lru",
-              "--save", "", "--appendonly", "no"]
+    command:
+      - redis-server
+      - --maxmemory 512mb
+      - --maxmemory-policy noeviction # no evictar: perderíamos dato
+      - --appendonly yes # AOF activo
+      - --appendfsync everysec
+      - --save 900 1
+      - --save 300 10
+      - --save 60 10000
+      - --dir /data
+    volumes:
+      - redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -34,9 +47,9 @@ services:
       retries: 10
     deploy:
       resources:
-        limits: { cpus: '0.25', memory: 96M }
+        limits: { cpus: '0.25', memory: 640M }
 
-  etl:
+  nodejs:
     build: .
     container_name: cp_etl
     depends_on:
@@ -61,3 +74,4 @@ services:
 
 volumes:
   pg_data:
+  redis_data:
