@@ -8,8 +8,8 @@
     environment:
       PGHOST: postgres
       PGPORT: 5432
-      PGUSER: user_etl
-      PGPASSWORD: 'ETL_pa$$w0rd'
+      PGUSER: ${PGUSER:-app}
+      PGPASSWORD: ${PGPASSWORD:-pwd}
       PGDATABASE: cpdescarga
       REDIS_URL: redis://redis:6379
       REDIS_TTL: "2592000"       # 30 días

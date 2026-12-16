@@ -1,5 +1,0 @@
-{
-  "/api/postal-codes/[key]/route": "app/api/postal-codes/[key]/route.js",
-  "/api/postal-codes/route": "app/api/postal-codes/route.js",
-  "/page": "app/page.js"
-}
