@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "sepomex": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "--project-directory",
+        "/absolute/path/to/sepomex",
+        "--profile",
+        "mcp",
+        "run",
+        "--rm",
+        "-T",
+        "mcp"
+      ]
+    }
+  }
+}
