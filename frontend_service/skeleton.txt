@@ -1,0 +1,32 @@
+frontend/
+├── Dockerfile
+├── .dockerignore
+├── package.json
+├── tsconfig.json
+├── next-env.d.ts
+├── next.config.mjs
+├── postcss.config.mjs
+├── tailwind.config.ts
+├── .env.example
+├── public/
+│   └── .gitkeep
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   └── api/
+│       ├── health/route.ts
+│       └── postal-codes/
+│           ├── route.ts             # GET list, POST create
+│           └── [key]/route.ts       # GET by codigo, PUT/DELETE by id
+├── components/
+│   ├── PostalCodesManager.tsx
+│   ├── Header.tsx
+│   ├── SearchBar.tsx
+│   ├── ResultsTable.tsx
+│   ├── PostalCodeForm.tsx
+│   ├── Modal.tsx
+│   └── Toast.tsx
+└── lib/
+    ├── types.ts
+    └── api.ts

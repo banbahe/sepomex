@@ -1,0 +1,111 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user_etl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sepomex_local}
+      POSTGRES_DB: ${POSTGRES_DB:-cpdescarga}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./etl_process/sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - sepomex
+
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - sepomex
+
+  etl:
+    build:
+      context: ./etl_process
+    profiles: ["etl"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER:-user_etl}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-sepomex_local}
+      PGDATABASE: ${POSTGRES_DB:-cpdescarga}
+      REDIS_URL: redis://redis:6379
+      INPUT_FILE: /data/cpdescarga.txt
+      BATCH_SIZE: ${BATCH_SIZE:-500}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./etl_process/data/cpdescarga.txt:/data/cpdescarga.txt:ro
+    networks:
+      - sepomex
+
+  api:
+    build:
+      context: ./api_service
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER:-user_etl}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-sepomex_local}
+      PGDATABASE: ${POSTGRES_DB:-cpdescarga}
+      REDIS_URL: redis://redis:6379
+      PORT: 3000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    networks:
+      - sepomex
+
+  frontend:
+    build:
+      context: ./frontend_service
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_URL: http://api:3000
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3001}:3000"
+    networks:
+      - sepomex
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  sepomex:
+    driver: bridge

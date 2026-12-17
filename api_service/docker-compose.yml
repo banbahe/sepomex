@@ -1,17 +1,15 @@
+services:
   api:
-    build: ./API
+    build: .
     container_name: sepomex_api
     restart: unless-stopped
-    depends_on:
-      postgres: { condition: service_healthy }
-      redis:    { condition: service_healthy }
     environment:
-      PGHOST: postgres
+      PGHOST: ${PGHOST:-postgres}
       PGPORT: 5432
-      PGUSER: user_etl
-      PGPASSWORD: 'ETL_pa$$w0rd'
+      PGUSER: ${PGUSER:-app}
+      PGPASSWORD: ${PGPASSWORD:-pwd}
       PGDATABASE: cpdescarga
-      REDIS_URL: redis://redis:6379
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
       REDIS_TTL: "2592000"       # 30 días
       REDIS_PREFIX: "api:v1:cp:"
       PORT: 3000
@@ -28,7 +26,7 @@
     ports:
       - "8080:80"
     volumes:
-      - ./API/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     deploy:
       resources:
         limits: { cpus: '0.25', memory: 64M }
