@@ -5,5 +5,3 @@ node_modules
 Dockerfile
 .dockerignore
 README.md
-dist/
-out/
