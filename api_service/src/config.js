@@ -4,7 +4,6 @@ module.exports = {
     host: process.env.PGHOST || "postgres",
     port: Number(process.env.PGPORT || 5432),
     user: process.env.PGUSER || "app",
-    // Sin contraseña por defecto: define PGPASSWORD en el entorno.
     password: process.env.PGPASSWORD || "",
     database: process.env.PGDATABASE || "cpdescarga",
   },
