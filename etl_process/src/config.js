@@ -3,7 +3,8 @@ module.exports = {
     host: process.env.PGHOST || "localhost",
     port: Number(process.env.PGPORT || 5432),
     user: process.env.PGUSER || "user_etl",
-    password: process.env.PGPASSWORD || "ETL_pa$$w0rd",
+    // Sin contraseña por defecto: define PGPASSWORD en el entorno.
+    password: process.env.PGPASSWORD || "",
     database: process.env.PGDATABASE || "cpzipcode",
   },
   redis: { url: process.env.REDIS_URL || "redis://localhost:6379" },

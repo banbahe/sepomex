@@ -3,8 +3,8 @@ module.exports = {
   pg: {
     host: process.env.PGHOST || "postgres",
     port: Number(process.env.PGPORT || 5432),
-    user: process.env.PGUSER || "user_etl",
-    password: process.env.PGPASSWORD || "ETL_pa$$w0rd",
+    user: process.env.PGUSER || "app",
+    password: process.env.PGPASSWORD || "",
     database: process.env.PGDATABASE || "cpdescarga",
   },
   redis: {

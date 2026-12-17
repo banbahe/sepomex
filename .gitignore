@@ -29,6 +29,23 @@ dist/
 build/
 tmp/
 temp/
+.next/
+out/
+*.tsbuildinfo
+
+# Datos locales de servicios (PostgreSQL / Redis)
+pgdata/
+redis-data/
+etl_process/data/*.txt
+
+# Certificados, claves y secretos
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+secrets/
+credentials.json
 
 # Sistema operativo y editores
 .DS_Store
