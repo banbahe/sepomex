@@ -1,3 +1,10 @@
+# Rust (Cargo)
+target/
+**/target/
+*.rs.bk
+# Descomenta si el workspace solo contiene librerías:
+# Cargo.lock
+
 # Dependencias
 node_modules/
 npm-debug.log*
