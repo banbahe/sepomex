@@ -1,3 +1,10 @@
+# Rust (Cargo)
+target/
+**/target/
+*.rs.bk
+# Descomenta si el workspace solo contiene librerías:
+# Cargo.lock
+
 # Dependencias
 node_modules/
 npm-debug.log*
@@ -36,7 +43,6 @@ out/
 # Datos locales de servicios (PostgreSQL / Redis)
 pgdata/
 redis-data/
-etl_process/data/*.txt
 
 # Certificados, claves y secretos
 *.pem

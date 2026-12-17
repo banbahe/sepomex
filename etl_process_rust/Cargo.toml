@@ -1,0 +1,27 @@
+[package]
+name = "etl_process_rust"
+version = "1.0.0"
+edition = "2021"
+description = "ETL del catálogo SEPOMEX (cpdescarga) hacia PostgreSQL y Redis — migración a Rust"
+
+[lib]
+name = "etl_process_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "etl_process"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-postgres = "0.7"
+redis = { version = "0.32", features = ["tokio-comp"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+encoding_rs = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+dotenvy = "0.15"
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
