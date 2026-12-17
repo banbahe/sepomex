@@ -36,7 +36,6 @@ out/
 # Datos locales de servicios (PostgreSQL / Redis)
 pgdata/
 redis-data/
-etl_process/data/*.txt
 
 # Certificados, claves y secretos
 *.pem
